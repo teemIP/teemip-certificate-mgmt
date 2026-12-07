@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.2" load="strict"
+  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/TeemIp/teemip-core-ip-mgmt/refs/heads/master/teemip-framework/doc/design.xsd">
+  <classes>
+    <class id="Certificate" _delta="define">
+      <parent>FunctionalCI</parent>
+      <properties>
+        <category>bizmodel,searchable,configmgmt</category>
+        <abstract>false</abstract>
+        <key_type>autoincrement</key_type>
+        <db_table>certificate</db_table>
+        <db_key_field>id</db_key_field>
+        <db_final_class_field/>
+        <naming>
+          <attributes>
+            <attribute id="name"/>
+          </attributes>
+          <complementary_attributes>
+            <attribute id="organization_name"/>
+          </complementary_attributes>
+        </naming>
+        <fields_semantic>
+          <state_attribute>status</state_attribute>
+        </fields_semantic>
+        <style>
+          <icon>asset/img/icons8-certificate.svg</icon>
+        </style>
+        <reconciliation>
+          <attributes>
+            <attribute id="name"/>
+            <attribute id="org_id"/>
+            <attribute id="organization_name"/>
+          </attributes>
+        </reconciliation>
+        <obsolescence>
+          <condition><![CDATA[status = 'obsolete']]></condition>
+        </obsolescence>
+      </properties>
+      <fields>
+        <field id="status" xsi:type="AttributeEnum">
+          <sort_type>rank</sort_type>
+          <values>
+            <value id="implementation">
+              <code>implementation</code>
+              <rank>10</rank>
+              <style>
+                <main_color>$ibo-lifecycle-inactive-state-primary-color</main_color>
+                <complementary_color>$ibo-lifecycle-inactive-state-secondary-color</complementary_color>
+                <decoration_classes/>
+              </style>
+            </value>
+            <value id="production">
+              <code>production</code>
+              <rank>20</rank>
+              <style>
+                <main_color>$ibo-lifecycle-active-state-primary-color</main_color>
+                <complementary_color>$ibo-lifecycle-active-state-secondary-color</complementary_color>
+                <decoration_classes/>
+              </style>
+            </value>
+            <value id="decommissioning">
+              <code>decommissioning</code>
+              <rank>30</rank>
+              <style>
+                <main_color>$ibo-lifecycle-neutral-state-primary-color</main_color>
+                <complementary_color>$ibo-lifecycle-neutral-state-secondary-color</complementary_color>
+                <decoration_classes/>
+              </style>
+            </value>
+            <value id="obsolete">
+              <code>obsolete</code>
+              <rank>40</rank>
+              <style>
+                <main_color>$ibo-lifecycle-frozen-state-primary-color</main_color>
+                <complementary_color>$ibo-lifecycle-frozen-state-secondary-color</complementary_color>
+                <decoration_classes/>
+              </style>
+            </value>
+          </values>
+          <sql>status</sql>
+          <default_value>production</default_value>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+        <field id="certificate_type" xsi:type="AttributeEnum">
+          <sort_type>rank</sort_type>
+          <values>
+            <value id="tls_server">
+              <code>tls_server</code>
+              <rank>10</rank>
+            </value>
+            <value id="tls_client">
+              <code>tls_client</code>
+              <rank>20</rank>
+            </value>
+            <value id="code_signing">
+              <code>code_signing</code>
+              <rank>30</rank>
+            </value>
+            <value id="device">
+              <code>device</code>
+              <rank>40</rank>
+            </value>
+            <value id="root_ca">
+              <code>root_ca</code>
+              <rank>50</rank>
+            </value>
+            <value id="intermediate_ca">
+              <code>intermediate_ca</code>
+              <rank>60</rank>
+            </value>
+            <value id="other">
+              <code>other</code>
+              <rank>70</rank>
+            </value>
+          </values>
+          <sql>certificate_type</sql>
+          <default_value>tls_server</default_value>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+        <field id="common_name" xsi:type="AttributeString">
+          <sql>common_name</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="subject_alt_names" xsi:type="AttributeText">
+          <sql>subject_alt_names</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="issuer_id" xsi:type="AttributeExternalKey">
+          <sql>issuer_id</sql>
+          <target_class>Organization</target_class>
+          <is_null_allowed>true</is_null_allowed>
+          <on_target_delete>DEL_MANUAL</on_target_delete>
+        </field>
+        <field id="issuer_name" xsi:type="AttributeExternalField">
+          <extkey_attcode>issuer_id</extkey_attcode>
+          <target_attcode>name</target_attcode>
+        </field>
+        <field id="serialnumber" xsi:type="AttributeString">
+          <sql>serialnumber</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="fingerprint" xsi:type="AttributeString">
+          <sql>fingerprint</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="valid_from" xsi:type="AttributeDateTime">
+          <sql>valid_from</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="valid_to" xsi:type="AttributeDateTime">
+          <sql>valid_to</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="public_key_algorithm" xsi:type="AttributeEnum">
+          <sort_type>rank</sort_type>
+          <values>
+            <value id="rsa">
+              <code>rsa</code>
+              <rank>10</rank>
+            </value>
+            <value id="ecdsa">
+              <code>ecdsa</code>
+              <rank>20</rank>
+            </value>
+            <value id="eddsa">
+              <code>eddsa</code>
+              <rank>30</rank>
+            </value>
+            <value id="dsa">
+              <code>dsa</code>
+              <rank>40</rank>
+            </value>
+            <value id="other">
+              <code>other</code>
+              <rank>50</rank>
+            </value>
+          </values>
+          <sql>public_key_algorithm</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+        <field id="key_length" xsi:type="AttributeString">
+          <sql>key_length</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="signature_algorithm" xsi:type="AttributeString">
+          <sql>signature_algorithm</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="key_usage" xsi:type="AttributeEnumSet">
+          <values>
+            <value id="digital_signature">
+              <code>digital_signature</code>
+            </value>
+            <value id="non_repudiation">
+              <code>non_repudiation</code>
+            </value>
+            <value id="key_encipherment">
+              <code>key_encipherment</code>
+            </value>
+            <value id="data_encipherment">
+              <code>data_encipherment</code>
+            </value>
+            <value id="key_agreement">
+              <code>key_agreement</code>
+            </value>
+            <value id="key_cert_sign">
+              <code>key_cert_sign</code>
+            </value>
+            <value id="crl_sign">
+              <code>crl_sign</code>
+            </value>
+            <value id="encipher_only">
+              <code>encipher_only</code>
+            </value>
+            <value id="decipher_only">
+              <code>decipher_only</code>
+            </value>
+          </values>
+          <sql>key_usage</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="extended_key_usage" xsi:type="AttributeEnumSet">
+          <values>
+            <value id="server_auth">
+              <code>server_auth</code>
+            </value>
+            <value id="client_auth">
+              <code>client_auth</code>
+            </value>
+            <value id="code_signing">
+              <code>code_signing</code>
+            </value>
+            <value id="email_protection">
+              <code>email_protection</code>
+            </value>
+            <value id="time_stamping">
+              <code>time_stamping</code>
+            </value>
+            <value id="ocsp_signing">
+              <code>ocsp_signing</code>
+            </value>
+            <value id="other">
+              <code>other</code>
+            </value>
+          </values>
+          <sql>extended_key_usage</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="policy_oid" xsi:type="AttributeString">
+          <sql>policy_oid</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="ca_type" xsi:type="AttributeEnum">
+          <sort_type>rank</sort_type>
+          <values>
+            <value id="internal_pki">
+              <code>internal_pki</code>
+              <rank>10</rank>
+            </value>
+            <value id="public_ca">
+              <code>public_ca</code>
+              <rank>20</rank>
+            </value>
+          </values>
+          <sql>ca_type</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
+        </field>
+        <field id="revocation_info" xsi:type="AttributeText">
+          <sql>revocation_info</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="replacement_date" xsi:type="AttributeDate">
+          <sql>replacement_date</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="functionalcis_list" xsi:type="AttributeLinkedSetIndirect">
+          <linked_class>lnkCertificateToFunctionalCI</linked_class>
+          <ext_key_to_me>certificate_id</ext_key_to_me>
+          <count_min>0</count_min>
+          <count_max>0</count_max>
+          <ext_key_to_remote>functionalci_id</ext_key_to_remote>
+          <duplicates/>
+        </field>
+      </fields>
+      <methods/>
+      <presentation>
+        <details>
+          <items>
+            <item id="col:col1">
+              <rank>10</rank>
+              <items>
+                <item id="fieldset:Class:Certificate:baseinfo">
+                  <rank>10</rank>
+                  <items>
+                    <item id="name">
+                      <rank>10</rank>
+                    </item>
+                    <item id="org_id">
+                      <rank>20</rank>
+                    </item>
+                    <item id="status">
+                      <rank>30</rank>
+                    </item>
+                    <item id="business_criticity">
+                      <rank>40</rank>
+                    </item>
+                    <item id="certificate_type">
+                      <rank>50</rank>
+                    </item>
+                    <item id="ca_type">
+                      <rank>60</rank>
+                    </item>
+                    <item id="description">
+                      <rank>70</rank>
+                    </item>
+                  </items>
+                </item>
+                <item id="fieldset:Class:Certificate:subjectinfo">
+                  <rank>20</rank>
+                  <items>
+                    <item id="common_name">
+                      <rank>10</rank>
+                    </item>
+                    <item id="subject_alt_names">
+                      <rank>20</rank>
+                    </item>
+                    <item id="serialnumber">
+                      <rank>30</rank>
+                    </item>
+                    <item id="fingerprint">
+                      <rank>40</rank>
+                    </item>
+                  </items>
+                </item>
+              </items>
+            </item>
+            <item id="col:col2">
+              <rank>20</rank>
+              <items>
+                <item id="fieldset:Class:Certificate:issuerinfo">
+                  <rank>10</rank>
+                  <items>
+                    <item id="issuer_id">
+                      <rank>10</rank>
+                    </item>
+                    <item id="policy_oid">
+                      <rank>20</rank>
+                    </item>
+                    <item id="revocation_info">
+                      <rank>30</rank>
+                    </item>
+                  </items>
+                </item>
+                <item id="fieldset:Class:Certificate:keyinfo">
+                  <rank>20</rank>
+                  <items>
+                    <item id="public_key_algorithm">
+                      <rank>10</rank>
+                    </item>
+                    <item id="key_length">
+                      <rank>20</rank>
+                    </item>
+                    <item id="signature_algorithm">
+                      <rank>30</rank>
+                    </item>
+                    <item id="key_usage">
+                      <rank>40</rank>
+                    </item>
+                    <item id="extended_key_usage">
+                      <rank>50</rank>
+                    </item>
+                  </items>
+                </item>
+              </items>
+            </item>
+            <item id="col:col3">
+              <rank>30</rank>
+              <items>
+                <item id="fieldset:Class:Certificate:dates">
+                  <rank>10</rank>
+                  <items>
+                    <item id="move2production">
+                      <rank>10</rank>
+                    </item>
+                    <item id="valid_from">
+                      <rank>20</rank>
+                    </item>
+                    <item id="valid_to">
+                      <rank>30</rank>
+                    </item>
+                    <item id="replacement_date">
+                      <rank>40</rank>
+                    </item>
+                  </items>
+                </item>
+              </items>
+            </item>
+            <item id="functionalcis_list">
+              <rank>40</rank>
+            </item>
+            <item id="contacts_list">
+              <rank>50</rank>
+            </item>
+            <item id="documents_list">
+              <rank>60</rank>
+            </item>
+            <item id="applicationsolution_list">
+              <rank>70</rank>
+            </item>
+          </items>
+        </details>
+        <search>
+          <items>
+            <item id="name">
+              <rank>10</rank>
+            </item>
+            <item id="org_id">
+              <rank>20</rank>
+            </item>
+            <item id="status">
+              <rank>30</rank>
+            </item>
+            <item id="certificate_type">
+              <rank>40</rank>
+            </item>
+            <item id="common_name">
+              <rank>50</rank>
+            </item>
+            <item id="issuer_id">
+              <rank>60</rank>
+            </item>
+            <item id="ca_type">
+              <rank>70</rank>
+            </item>
+            <item id="serialnumber">
+              <rank>80</rank>
+            </item>
+            <item id="fingerprint">
+              <rank>90</rank>
+            </item>
+            <item id="valid_to">
+              <rank>100</rank>
+            </item>
+            <item id="business_criticity">
+              <rank>110</rank>
+            </item>
+          </items>
+        </search>
+        <list>
+          <items>
+            <item id="org_id">
+              <rank>10</rank>
+            </item>
+            <item id="status">
+              <rank>20</rank>
+            </item>
+            <item id="certificate_type">
+              <rank>30</rank>
+            </item>
+            <item id="common_name">
+              <rank>40</rank>
+            </item>
+            <item id="issuer_id">
+              <rank>50</rank>
+            </item>
+            <item id="valid_to">
+              <rank>60</rank>
+            </item>
+            <item id="business_criticity">
+              <rank>70</rank>
+            </item>
+          </items>
+        </list>
+        <summary>
+          <items>
+            <item id="org_id">
+              <rank>10</rank>
+            </item>
+            <item id="status">
+              <rank>20</rank>
+            </item>
+            <item id="certificate_type">
+              <rank>30</rank>
+            </item>
+            <item id="common_name">
+              <rank>40</rank>
+            </item>
+            <item id="valid_to">
+              <rank>50</rank>
+            </item>
+          </items>
+        </summary>
+      </presentation>
+      <relations>
+        <relation id="impacts">
+          <neighbours>
+            <neighbour id="functionalci">
+              <attribute>functionalcis_list</attribute>
+            </neighbour>
+          </neighbours>
+        </relation>
+      </relations>
+    </class>
+    <class id="lnkCertificateToFunctionalCI" _delta="define">
+      <parent>cmdbAbstractObject</parent>
+      <properties>
+        <is_link>1</is_link>
+        <category>bizmodel</category>
+        <abstract>false</abstract>
+        <key_type>autoincrement</key_type>
+        <db_table>lnkcertificatetofunctionalci</db_table>
+        <db_key_field>id</db_key_field>
+        <db_final_class_field/>
+        <naming>
+          <attributes>
+            <attribute id="certificate_name"/>
+            <attribute id="functionalci_name"/>
+          </attributes>
+        </naming>
+        <style>
+          <icon/>
+        </style>
+        <reconciliation>
+          <attributes>
+            <attribute id="certificate_id"/>
+            <attribute id="functionalci_id"/>
+          </attributes>
+        </reconciliation>
+        <uniqueness_rules>
+          <rule id="no_duplicate">
+            <attributes>
+              <attribute id="certificate_id"/>
+              <attribute id="functionalci_id"/>
+            </attributes>
+            <filter><![CDATA[]]></filter>
+            <disabled>false</disabled>
+            <is_blocking>true</is_blocking>
+          </rule>
+        </uniqueness_rules>
+      </properties>
+      <fields>
+        <field id="certificate_id" xsi:type="AttributeExternalKey">
+          <sql>certificate_id</sql>
+          <target_class>Certificate</target_class>
+          <is_null_allowed>false</is_null_allowed>
+          <on_target_delete>DEL_AUTO</on_target_delete>
+        </field>
+        <field id="certificate_name" xsi:type="AttributeExternalField">
+          <extkey_attcode>certificate_id</extkey_attcode>
+          <target_attcode>name</target_attcode>
+        </field>
+        <field id="functionalci_id" xsi:type="AttributeExternalKey">
+          <sql>functionalci_id</sql>
+          <target_class>FunctionalCI</target_class>
+          <is_null_allowed>false</is_null_allowed>
+          <on_target_delete>DEL_AUTO</on_target_delete>
+        </field>
+        <field id="functionalci_name" xsi:type="AttributeExternalField">
+          <extkey_attcode>functionalci_id</extkey_attcode>
+          <target_attcode>name</target_attcode>
+        </field>
+      </fields>
+      <methods/>
+      <presentation>
+        <details>
+          <items>
+            <item id="certificate_id">
+              <rank>10</rank>
+            </item>
+            <item id="functionalci_id">
+              <rank>20</rank>
+            </item>
+          </items>
+        </details>
+        <search>
+          <items>
+            <item id="certificate_id">
+              <rank>10</rank>
+            </item>
+            <item id="functionalci_id">
+              <rank>20</rank>
+            </item>
+          </items>
+        </search>
+        <list>
+          <items>
+            <item id="certificate_id">
+              <rank>10</rank>
+            </item>
+            <item id="functionalci_id">
+              <rank>20</rank>
+            </item>
+          </items>
+        </list>
+      </presentation>
+    </class>
+  </classes>
+  <menus>
+    <menu id="ConfigManagementOverview" xsi:type="DashboardMenuNode" _delta="must_exist">
+      <definition>
+        <cells>
+          <cell id="3" _delta="must_exist">
+            <dashlets>
+              <dashlet id="teemip-certificate-1" xsi:type="DashletBadge" _delta="define">
+                <rank>10.5</rank>
+                <class>Certificate</class>
+              </dashlet>
+            </dashlets>
+          </cell>
+        </cells>
+      </definition>
+    </menu>
+  </menus>
+</itop_design>

@@ -1,19 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Set>
 	<AuditDomain alias="AuditDomain" id="1">
-		<name>Infrastructure</name>
-		<description></description>
+		<name>Certificates</name>
+		<description>Quality of the documentation of digital certificates</description>
 		<icon>
 			<mimetype>image/svg+xml</mimetype>
-			<filename>icons8-server.svg</filename>
-			<data>PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIyNDBweCIgaGVpZ2h0PSIyNDBweCI+PGxpbmVhckdyYWRpZW50IGlkPSJINXpXR1pEenpZUmx0U1p5bDZLcmhhIiB4MT0iMTAuNTE3IiB4Mj0iMzYuNTQ2IiB5MT0iNS4zNDIiIHkyPSI0MS4zNjEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYWE0ZjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDdhZDkiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjSDV6V0daRHp6WVJsdFNaeWw2S3JoYSkiIGQ9Ik0zNiw0SDEyYy0xLjEwNSwwLTIsMC44OTUtMiwydjM2YzAsMS4xMDUsMC44OTUsMiwyLDJoMjRjMS4xMDUsMCwyLTAuODk1LDItMlY2IEMzOCw0Ljg5NSwzNy4xMDUsNCwzNiw0eiIvPjxyYWRpYWxHcmFkaWVudCBpZD0iSDV6V0daRHp6WVJsdFNaeWw2S3JoYiIgY3g9IjI0IiBjeT0iMzciIHI9IjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii41ODIiIHN0b3Atb3BhY2l0eT0iLjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGNpcmNsZSBjeD0iMjQiIGN5PSIzNyIgcj0iMyIgZmlsbD0idXJsKCNINXpXR1pEenpZUmx0U1p5bDZLcmhiKSIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzciIHI9IjIiIGZpbGw9IiNmZmYiLz48bGluZWFyR3JhZGllbnQgaWQ9Ikg1eldHWkR6ellSbHRTWnlsNktyaGMiIHgxPSIxNCIgeDI9IjM0IiB5MT0iMTEiIHkyPSIxMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkNTliMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5NWJiYyIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZmlsbD0idXJsKCNINXpXR1pEenpZUmx0U1p5bDZLcmhjKSIgZD0iTTMzLjUsMTRoLTE5Yy0wLjI3NiwwLTAuNS0wLjIyNC0wLjUtMC41di01QzE0LDguMjI0LDE0LjIyNCw4LDE0LjUsOGgxOSBDMzMuNzc2LDgsMzQsOC4yMjQsMzQsOC41djVDMzQsMTMuNzc2LDMzLjc3NiwxNCwzMy41LDE0eiIvPjxjaXJjbGUgY3g9IjMxIiBjeT0iMTEiIHI9IjEiIGZpbGw9IiM1MGU2ZmYiLz48bGluZWFyR3JhZGllbnQgaWQ9Ikg1eldHWkR6ellSbHRTWnlsNktyaGQiIHgxPSIxNCIgeDI9IjM0IiB5MT0iMTkiIHkyPSIxOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkNTliMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE5NWJiYyIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZmlsbD0idXJsKCNINXpXR1pEenpZUmx0U1p5bDZLcmhkKSIgZD0iTTMzLjUsMjJoLTE5Yy0wLjI3NiwwLTAuNS0wLjIyNC0wLjUtMC41di01YzAtMC4yNzYsMC4yMjQtMC41LDAuNS0wLjVoMTkgYzAuMjc2LDAsMC41LDAuMjI0LDAuNSwwLjV2NUMzNCwyMS43NzYsMzMuNzc2LDIyLDMzLjUsMjJ6Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSIxOSIgcj0iMSIgZmlsbD0iIzUwZTZmZiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iSDV6V0daRHp6WVJsdFNaeWw2S3JoZSIgeDE9IjE0IiB4Mj0iMzQiIHkxPSIyNyIgeTI9IjI3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ1OWIzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTk1YmJjIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI0g1eldHWkR6ellSbHRTWnlsNktyaGUpIiBkPSJNMzMuNSwzMGgtMTljLTAuMjc2LDAtMC41LTAuMjI0LTAuNS0wLjV2LTVjMC0wLjI3NiwwLjIyNC0wLjUsMC41LTAuNWgxOSBjMC4yNzYsMCwwLjUsMC4yMjQsMC41LDAuNXY1QzM0LDI5Ljc3NiwzMy43NzYsMzAsMzMuNSwzMHoiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjI3IiByPSIxIiBmaWxsPSIjNTBlNmZmIi8+PC9zdmc+Cg==</data>
+			<filename>icons8-certificate.svg</filename>
+			<data>PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OHB4IiBoZWlnaHQ9IjQ4cHgiPjxsaW5lYXJHcmFkaWVudCBpZD0iUGFtRGVVR3BQVGNxU1VjZGNydlJ3YSIgeDE9IjMwLjExMyIgeDI9IjQyLjkzMSIgeTE9IjI4LjExMyIgeTI9IjQwLjkzMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhjMjBlNSIvPjxzdG9wIG9mZnNldD0iLjQyNyIgc3RvcC1jb2xvcj0iIzllMzJlYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JkNGZmNCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZmlsbD0idXJsKCNQYW1EZVVHcFBUY3FTVWNkY3J2UndhKSIgZD0iTTM3Ljc4NSw0My43ODVDMzguMjMzLDQ0LjIzMywzOSw0My45MTYsMzksNDMuMjgydi01LjUzNEMzOSwzNy4zMzUsMzkuMzM1LDM3LDM5Ljc0OCwzNwloNS41MzRjMC42MzQsMCwwLjk1Mi0wLjc2NywwLjUwMy0xLjIxNUwzNCwyNGwtOCw4TDM3Ljc4NSw0My43ODV6Ii8+PGxpbmVhckdyYWRpZW50IGlkPSJQYW1EZVVHcFBUY3FTVWNkY3J2UndiIiB4MT0iMzAuMTEzIiB4Mj0iNDIuOTMxIiB5MT0iMjguMTEzIiB5Mj0iNDAuOTMxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDQ4IDApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGMyMGU1Ii8+PHN0b3Agb2Zmc2V0PSIuNDI3IiBzdG9wLWNvbG9yPSIjOWUzMmViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmQ0ZmY0Ii8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI1BhbURlVUdwUFRjcVNVY2RjcnZSd2IpIiBkPSJNMjIsMzJsLTgtOEwyLjIxNSwzNS43ODVDMS43NjcsMzYuMjMzLDIuMDg0LDM3LDIuNzE4LDM3aDUuNTM0QzguNjY1LDM3LDksMzcuMzM1LDksMzcuNzQ4CXY1LjUzNGMwLDAuNjM0LDAuNzY3LDAuOTUyLDEuMjE1LDAuNTAzTDIyLDMyeiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iUGFtRGVVR3BQVGNxU1VjZGNydlJ3YyIgeDE9IjE0Ljg0OSIgeDI9IjMzLjA3OCIgeTE9IjUuMDk0IiB5Mj0iMzYuNzc4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkYTFjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmViNzA1Ii8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI1BhbURlVUdwUFRjcVNVY2RjcnZSd2MpIiBkPSJNNDEuMDM1LDE5LjI5NGwtMS4yNTgtMC43NTZjLTAuNTM2LTAuMzIyLTAuODk4LTAuODUxLTEuMDYyLTEuNDU0CWMtMC4wMDQtMC4wMTEtMC4wMDUtMC4wMjItMC4wMDktMC4wMzRjLTAuMTY3LTAuNjA4LTAuMTE3LTEuMjU2LDAuMTg5LTEuODA3bDAuNzEzLTEuMjgzYzAuNzI5LTEuMzEyLTAuMjAzLTIuOTI5LTEuNzA1LTIuOTU0CWwtMS40ODEtMC4wMjVjLTAuNjI4LTAuMDExLTEuMjEtMC4yOS0xLjY1Mi0wLjczM2MtMC4wMDUtMC4wMDUtMC4wMDktMC4wMDktMC4wMTQtMC4wMTRDMzQuMzEsOS43OSwzNC4wMzMsOS4yMDcsMzQuMDIyLDguNTgJbC0wLjAyNS0xLjQ4MWMtMC4wMjUtMS41MDEtMS42NDItMi40MzQtMi45NTQtMS43MDVMMjkuNzYsNi4xMDdjLTAuNTUzLDAuMzA2LTEuMTk5LDAuMzU2LTEuODA3LDAuMTg5CWMtMC4wMTEtMC4wMDQtMC4wMjItMC4wMDUtMC4wMzQtMC4wMDljLTAuNjAzLTAuMTY0LTEuMTMyLTAuNTI2LTEuNDU0LTEuMDYybC0wLjc1Ni0xLjI1OGMtMC43NzItMS4yODctMi42MzktMS4yODctMy40MTEsMAlMMjEuNTQ2LDUuMjJjLTAuMzI0LDAuNTQtMC44NTksMC45MDUtMS40NjUsMS4wNzFjLTAuMDA3LDAuMDAyLTAuMDEzLDAuMDA0LTAuMDIsMC4wMDVjLTAuNjE0LDAuMTY5LTEuMjY1LDAuMTE5LTEuODIyLTAuMTkxCWwtMS4yNzgtMC43MDljLTEuMzEyLTAuNzI5LTIuOTI5LDAuMjAzLTIuOTU0LDEuNzA1TDEzLjk4LDguNThjLTAuMDExLDAuNjI2LTAuMjksMS4yMS0wLjczMywxLjY1MgljLTAuMDA1LDAuMDA0LTAuMDExLDAuMDA5LTAuMDE0LDAuMDE0Yy0wLjQ0MywwLjQ0NS0xLjAyNiwwLjcyMi0xLjY1MiwwLjczM2wtMS40ODEsMC4wMjVjLTEuNTAxLDAuMDI1LTIuNDM0LDEuNjQtMS43MDUsMi45NTQJbDAuNzEzLDEuMjgzYzAuMzA2LDAuNTUzLDAuMzU2LDEuMTk5LDAuMTg5LDEuODA3Yy0wLjAwNSwwLjAxMS0wLjAwNywwLjAyMy0wLjAxMSwwLjAzNGMtMC4xNjQsMC42MDMtMC41MjcsMS4xMzItMS4wNjIsMS40NTQJbC0xLjI1OCwwLjc1NmMtMS4yODcsMC43NzItMS4yODcsMi42MzksMCwzLjQxMWwxLjI1OCwwLjc1NmMwLjUzNiwwLjMyMiwwLjg5OCwwLjg1MSwxLjA2MiwxLjQ1NAljMC4wMDQsMC4wMTEsMC4wMDUsMC4wMjIsMC4wMDksMC4wMzRjMC4xNjcsMC42MDgsMC4xMTcsMS4yNTYtMC4xODksMS44MDdsLTAuNzEzLDEuMjgzYy0wLjcyOSwxLjMxMiwwLjIwMywyLjkyOSwxLjcwNSwyLjk1NAlsMS40ODEsMC4wMjVjMC42MjgsMC4wMTEsMS4yMSwwLjI5LDEuNjUyLDAuNzMzYzAuMDA1LDAuMDA1LDAuMDA5LDAuMDA5LDAuMDE0LDAuMDE0YzAuNDQ1LDAuNDQzLDAuNzIyLDEuMDI2LDAuNzMzLDEuNjUyCWwwLjAyNSwxLjQ4MWMwLjAyNSwxLjUwMSwxLjY0MiwyLjQzNCwyLjk1NCwxLjcwNWwxLjI4My0wLjcxM2MwLjU1My0wLjMwNiwxLjE5OS0wLjM1NiwxLjgwNy0wLjE4OQljMC4wMTEsMC4wMDQsMC4wMjMsMC4wMDUsMC4wMzQsMC4wMDljMC42MDMsMC4xNjQsMS4xMzIsMC41MjYsMS40NTQsMS4wNjJsMC43NTYsMS4yNThjMC43NzIsMS4yODcsMi42MzksMS4yODcsMy40MTEsMAlsMC43NTYtMS4yNThjMC4zMjItMC41MzYsMC44NTEtMC44OTgsMS40NTQtMS4wNjJjMC4wMTEtMC4wMDQsMC4wMjMtMC4wMDUsMC4wMzQtMC4wMDljMC42MDgtMC4xNjcsMS4yNTYtMC4xMTcsMS44MDcsMC4xODkJbDEuMjgzLDAuNzEzYzEuMzEyLDAuNzI5LDIuOTI5LTAuMjAzLDIuOTU0LTEuNzA1bDAuMDI1LTEuNDgxYzAuMDExLTAuNjI4LDAuMjktMS4yMSwwLjczMy0xLjY1MgljMC4wMDUtMC4wMDUsMC4wMDktMC4wMDksMC4wMTQtMC4wMTRjMC40NDMtMC40NDUsMS4wMjYtMC43MjIsMS42NTItMC43MzNsMS40ODEtMC4wMjVjMS41MDEtMC4wMjUsMi40MzQtMS42NDIsMS43MDUtMi45NTQJbC0wLjcxMy0xLjI4M2MtMC4zMDYtMC41NTMtMC4zNTYtMS4xOTktMC4xODktMS44MDdjMC4wMDQtMC4wMTEsMC4wMDUtMC4wMjIsMC4wMDktMC4wMzRjMC4xNjQtMC42MDMsMC41MjYtMS4xMzIsMS4wNjItMS40NTQJbDEuMjU4LTAuNzU2QzQyLjMyMiwyMS45MzIsNDIuMzIyLDIwLjA2Nyw0MS4wMzUsMTkuMjk0eiIvPjwvc3ZnPg==</data>
 			<downloads_count>0</downloads_count>
 		</icon>
 	</AuditDomain>
 	<AuditCategory alias="AuditCategory" id="1">
-		<name>Certificates</name>
-		<description>Certificates in production</description>
-		<definition_set><![CDATA[SELECT Certificate WHERE status = 'production']]></definition_set>
+		<name>Validity</name>
+		<description>Validity of certificates in production</description>
+		<definition_set><![CDATA[SELECT TipCertificate WHERE status = 'production']]></definition_set>
+		<ok_error_tolerance>0</ok_error_tolerance>
+		<warning_error_tolerance>20</warning_error_tolerance>
+	</AuditCategory>
+	<AuditCategory alias="AuditCategory" id="2">
+		<name>Ownership and usage</name>
+		<description>Ownership and usage of certificates in production</description>
+		<definition_set><![CDATA[SELECT TipCertificate WHERE status = 'production']]></definition_set>
+		<ok_error_tolerance>0</ok_error_tolerance>
+		<warning_error_tolerance>20</warning_error_tolerance>
+	</AuditCategory>
+	<AuditCategory alias="AuditCategory" id="3">
+		<name>Cryptography</name>
+		<description>Cryptographic strength of certificates in production</description>
+		<definition_set><![CDATA[SELECT TipCertificate WHERE status = 'production']]></definition_set>
 		<ok_error_tolerance>0</ok_error_tolerance>
 		<warning_error_tolerance>20</warning_error_tolerance>
 	</AuditCategory>
@@ -21,12 +35,92 @@
 		<category_id>1</category_id>
 		<domain_id>1</domain_id>
 	</lnkAuditCategoryToAuditDomain>
+	<lnkAuditCategoryToAuditDomain alias="lnkAuditCategoryToAuditDomain" id="2">
+		<category_id>2</category_id>
+		<domain_id>1</domain_id>
+	</lnkAuditCategoryToAuditDomain>
+	<lnkAuditCategoryToAuditDomain alias="lnkAuditCategoryToAuditDomain" id="3">
+		<category_id>3</category_id>
+		<domain_id>1</domain_id>
+	</lnkAuditCategoryToAuditDomain>
 	<AuditRule alias="AuditRule" id="1">
-		<name>Certificates expiring within 30 days</name>
-		<description>Certificates in production whose validity ends within the next 30 days (already expired certificates included)</description>
-		<query><![CDATA[SELECT Certificate WHERE valid_to <= DATE_ADD(NOW(), INTERVAL 30 DAY)]]></query>
+		<name>Certificates expiring soon</name>
+		<description>Certificates whose validity ends within the configured threshold (30 days by default, 90 days for CA certificates)</description>
+		<query><![CDATA[SELECT TipCertificate WHERE validity_status = 'expiring']]></query>
 		<valid_flag>false</valid_flag>
 		<category_id>1</category_id>
-		<process><![CDATA[<p>Renew the certificate and deploy it on the configuration items using it. Then update the validity dates of the certificate, or set the expired certificate to obsolete if it has been replaced by a new one.</p>]]></process>
+		<process><![CDATA[<p>Renew the certificate, deploy it on the configuration items using it, then document the new certificate and set this one to obsolete.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="2">
+		<name>Expired certificates still in production</name>
+		<description>Certificates in production whose validity period is over</description>
+		<query><![CDATA[SELECT TipCertificate WHERE validity_status = 'expired']]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>1</category_id>
+		<process><![CDATA[<p>Replace the certificate without delay, or set it to obsolete if it is no longer used.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="3">
+		<name>Certificates in production before their start of validity</name>
+		<description>Certificates in production whose validity period has not started yet</description>
+		<query><![CDATA[SELECT TipCertificate WHERE validity_status = 'not_yet_valid']]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>1</category_id>
+		<process><![CDATA[<p>Check the validity dates. If they are right, set the certificate back to implementation until its start of validity.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="4">
+		<name>Certificates without end of validity</name>
+		<description>Certificates in production whose end of validity (Not After) is not documented</description>
+		<query><![CDATA[SELECT TipCertificate WHERE ISNULL(valid_to)]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>1</category_id>
+		<process><![CDATA[<p>Enter the end of validity of the certificate, so that its expiration can be followed.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="5">
+		<name>Overdue replacements</name>
+		<description>Certificates in production whose planned replacement date is over</description>
+		<query><![CDATA[SELECT TipCertificate WHERE replacement_date < NOW()]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>1</category_id>
+		<process><![CDATA[<p>Replace the certificate, or update its planned replacement date.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="6">
+		<name>Certificates without owner</name>
+		<description>Certificates in production with no contact having the Owner role</description>
+		<query><![CDATA[SELECT TipCertificate WHERE id NOT IN (SELECT TipCertificate AS c JOIN lnkContactToFunctionalCI AS l ON l.functionalci_id = c.id JOIN ContactType AS ct ON l.role_id = ct.id WHERE ct.name = 'Owner')]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>2</category_id>
+		<process><![CDATA[<p>In the Contacts tab of the certificate, add the person or the team in charge of the certificate with the Owner role.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="7">
+		<name>Certificates not used by any CI</name>
+		<description>Certificates in production that are not linked to any configuration item</description>
+		<query><![CDATA[SELECT TipCertificate WHERE id NOT IN (SELECT TipCertificate AS c JOIN lnkTipCertificateToFunctionalCI AS l ON l.tipcertificate_id = c.id)]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>2</category_id>
+		<process><![CDATA[<p>Link the certificate to the configuration items using it, or set it to obsolete if it is no longer used.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="8">
+		<name>Certificates without fingerprint</name>
+		<description>Certificates in production with neither SHA-256 fingerprint nor SHA-1 thumbprint, which prevents their identification and the detection of duplicates</description>
+		<query><![CDATA[SELECT TipCertificate WHERE (ISNULL(fingerprint_sha256) OR fingerprint_sha256 = '') AND (ISNULL(thumbprint_sha1) OR thumbprint_sha1 = '')]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>2</category_id>
+		<process><![CDATA[<p>Enter at least the SHA-256 fingerprint of the certificate.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="9">
+		<name>Weak signature algorithms</name>
+		<description>Certificates in production signed with SHA-1 or MD5, except root CA certificates whose signature is not checked</description>
+		<query><![CDATA[SELECT TipCertificate WHERE (signature_algorithm LIKE '%sha1%' OR signature_algorithm LIKE '%md5%') AND certificate_type != 'root_ca']]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>3</category_id>
+		<process><![CDATA[<p>Replace the certificate by a certificate signed with SHA-256 or stronger.</p>]]></process>
+	</AuditRule>
+	<AuditRule alias="AuditRule" id="10">
+		<name>Weak keys</name>
+		<description>Certificates in production with a DSA key or an RSA key shorter than 2048 bits</description>
+		<query><![CDATA[SELECT TipCertificate WHERE public_key_algorithm = 'dsa' OR (public_key_algorithm = 'rsa' AND key_size < 2048)]]></query>
+		<valid_flag>false</valid_flag>
+		<category_id>3</category_id>
+		<process><![CDATA[<p>Replace the certificate by a certificate with an RSA key of at least 2048 bits (3072 recommended) or an elliptic curve key.</p>]]></process>
 	</AuditRule>
 </Set>

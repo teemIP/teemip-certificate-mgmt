@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Sample data for teemip-certificate-mgmt.
+	Relies on iTop sample data (organizations, persons, teams, servers, applications)
+	and on the ContactType 'Owner' and 'Technical contact' loaded by the module installer.
+	Certificate names are recomputed on write ("CN - issuer - valid from"), as are validity_status and days_remaining.
+-->
+<Set>
+	<!-- Public certificate authority used as issuer -->
+	<Organization alias="Organization" id="9101">
+		<name>Let's Encrypt</name>
+		<code>LE</code>
+		<status>active</status>
+		<parent_id>0</parent_id>
+	</Organization>
+
+	<!-- Public TLS server certificate -->
+	<TipCertificate alias="TipCertificate" id="9001">
+		<name>shop.example.com - Let's Encrypt - 2026-11-20</name>
+		<org_id>2</org_id>
+		<status>production</status>
+		<business_criticity>high</business_criticity>
+		<move2production>2026-11-20</move2production>
+		<description>Public certificate of the e-commerce front end, renewed automatically by ACME (certbot) on the reverse proxies.</description>
+		<certificate_type>tls_server</certificate_type>
+		<ca_type>public_ca</ca_type>
+		<common_name>shop.example.com</common_name>
+		<subject_alt_names>DNS:shop.example.com, DNS:www.shop.example.com</subject_alt_names>
+		<issuer_id>9101</issuer_id>
+		<serialnumber>540B28521E7A5C2209A9D19963CC12DAD40</serialnumber>
+		<fingerprint_sha256>5F3F60398B548D9BF3B9100558D55F0C19CF423E3A749239DF1B926A8241846C</fingerprint_sha256>
+		<thumbprint_sha1>B066C6BC23A31B4F2EB40EB2DB1778B5676570E3</thumbprint_sha1>
+		<policy_oid>2.23.140.1.2.1</policy_oid>
+		<revocation_info>CRL: http://e7.c.lencr.org/42.crl (no OCSP since 2025)</revocation_info>
+		<public_key_algorithm>ecdsa</public_key_algorithm>
+		<key_size></key_size>
+		<curve>p256</curve>
+		<signature_algorithm>ecdsa-with-SHA384</signature_algorithm>
+		<key_usage>digital_signature</key_usage>
+		<extended_key_usage>server_auth</extended_key_usage>
+		<valid_from>2026-11-20 08:14:32</valid_from>
+		<valid_to>2027-02-18 08:14:31</valid_to>
+		<replacement_date>2027-01-19</replacement_date>
+	</TipCertificate>
+
+	<!-- Internal TLS server certificate, issued by the internal PKI -->
+	<TipCertificate alias="TipCertificate" id="9002">
+		<name>teemip.corp.example.lan - Demo - 2025-12-30</name>
+		<org_id>2</org_id>
+		<status>production</status>
+		<business_criticity>medium</business_criticity>
+		<move2production>2025-12-30</move2production>
+		<description>Certificate of the teemIP web front end, issued by the internal AD CS issuing CA. Manual renewal.</description>
+		<certificate_type>tls_server</certificate_type>
+		<ca_type>internal_pki</ca_type>
+		<common_name>teemip.corp.example.lan</common_name>
+		<subject_alt_names>DNS:teemip.corp.example.lan, DNS:teemip, IP:10.10.20.15</subject_alt_names>
+		<issuer_id>3</issuer_id>
+		<serialnumber>1A7D24561D1CE527AB6A269D60</serialnumber>
+		<fingerprint_sha256>BE6AF638571A39BD6AFB6F81C8D497CF55EFBBECC02D2F443246FC516FE9767C</fingerprint_sha256>
+		<thumbprint_sha1>49D1F2ACBC0A0F0FFB64188E2BCE516F757C0D0D</thumbprint_sha1>
+		<policy_oid></policy_oid>
+		<revocation_info>CRL: http://pki.corp.example.lan/crl/Example-Issuing-CA-01.crl ; OCSP: http://ocsp.corp.example.lan/ocsp</revocation_info>
+		<public_key_algorithm>rsa</public_key_algorithm>
+		<key_size>3072</key_size>
+		<curve></curve>
+		<signature_algorithm>sha256WithRSAEncryption</signature_algorithm>
+		<key_usage>digital_signature,key_encipherment</key_usage>
+		<extended_key_usage>server_auth</extended_key_usage>
+		<valid_from>2025-12-30 09:02:11</valid_from>
+		<valid_to>2026-12-30 09:02:11</valid_to>
+		<replacement_date>2026-12-15</replacement_date>
+	</TipCertificate>
+
+	<!-- Intermediate (issuing) CA certificate of the internal PKI -->
+	<TipCertificate alias="TipCertificate" id="9003">
+		<name>Example Issuing CA 01 - Demo - 2024-03-01</name>
+		<org_id>2</org_id>
+		<status>production</status>
+		<business_criticity>high</business_criticity>
+		<move2production>2024-03-01</move2production>
+		<description>Issuing CA of the internal AD CS PKI, signed by the offline root CA "Example Root CA". Issues the internal TLS server and client certificates (e.g. teemip.corp.example.lan).</description>
+		<certificate_type>intermediate_ca</certificate_type>
+		<ca_type>internal_pki</ca_type>
+		<common_name>Example Issuing CA 01</common_name>
+		<subject_alt_names></subject_alt_names>
+		<issuer_id>3</issuer_id>
+		<serialnumber>6100000002B7C94E1F3A5D88C40000000002</serialnumber>
+		<fingerprint_sha256>3C8E5F2A91D04B7E6A1F9C3D52E8B07A4D6F1E9C8B2A5D3F7E0C4B9A1D6E2F85</fingerprint_sha256>
+		<thumbprint_sha1>A4E19C7B3F52D08E6B1C94F7A2D53E0B8C6F1A92</thumbprint_sha1>
+		<policy_oid>1.3.6.1.4.1.99999.1.1</policy_oid>
+		<revocation_info>CRL: http://pki.corp.example.lan/crl/Example-Root-CA.crl ; AIA: http://pki.corp.example.lan/aia/Example-Root-CA.crt</revocation_info>
+		<public_key_algorithm>rsa</public_key_algorithm>
+		<key_size>4096</key_size>
+		<curve></curve>
+		<signature_algorithm>sha256WithRSAEncryption</signature_algorithm>
+		<key_usage>digital_signature,key_cert_sign,crl_sign</key_usage>
+		<extended_key_usage></extended_key_usage>
+		<valid_from>2024-03-01 10:00:00</valid_from>
+		<valid_to>2032-03-01 10:10:00</valid_to>
+		<replacement_date>2031-03-01</replacement_date>
+	</TipCertificate>
+
+	<!-- Certificates <-> functional CIs (iTop sample data) -->
+	<lnkTipCertificateToFunctionalCI alias="lnkTipCertificateToFunctionalCI" id="9011">
+		<tipcertificate_id>9001</tipcertificate_id>
+		<functionalci_id>24</functionalci_id><!-- WebApplication onlineSales -->
+	</lnkTipCertificateToFunctionalCI>
+	<lnkTipCertificateToFunctionalCI alias="lnkTipCertificateToFunctionalCI" id="9012">
+		<tipcertificate_id>9001</tipcertificate_id>
+		<functionalci_id>30</functionalci_id><!-- ApplicationSolution Sales web site -->
+	</lnkTipCertificateToFunctionalCI>
+	<lnkTipCertificateToFunctionalCI alias="lnkTipCertificateToFunctionalCI" id="9013">
+		<tipcertificate_id>9002</tipcertificate_id>
+		<functionalci_id>29</functionalci_id><!-- ApplicationSolution itop -->
+	</lnkTipCertificateToFunctionalCI>
+	<lnkTipCertificateToFunctionalCI alias="lnkTipCertificateToFunctionalCI" id="9014">
+		<tipcertificate_id>9003</tipcertificate_id>
+		<functionalci_id>3</functionalci_id><!-- Server Server2 -->
+	</lnkTipCertificateToFunctionalCI>
+
+	<!-- Owners and technical contacts (iTop sample persons and teams) -->
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9021">
+		<contact_id>12</contact_id><!-- Anna Gavalda -->
+		<functionalci_id>9001</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
+	</lnkContactToFunctionalCI>
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9022">
+		<contact_id>43</contact_id><!-- Team System & application support -->
+		<functionalci_id>9001</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
+	</lnkContactToFunctionalCI>
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9023">
+		<contact_id>16</contact_id><!-- Boris Vian -->
+		<functionalci_id>9002</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
+	</lnkContactToFunctionalCI>
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9024">
+		<contact_id>42</contact_id><!-- Team Network support -->
+		<functionalci_id>9002</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
+	</lnkContactToFunctionalCI>
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9025">
+		<contact_id>17</contact_id><!-- Charlie Parker -->
+		<functionalci_id>9003</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
+	</lnkContactToFunctionalCI>
+	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9026">
+		<contact_id>43</contact_id><!-- Team System & application support -->
+		<functionalci_id>9003</functionalci_id>
+		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
+	</lnkContactToFunctionalCI>
+</Set>

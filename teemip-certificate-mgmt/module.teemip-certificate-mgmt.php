@@ -25,6 +25,7 @@ SetupWebPage::AddModule(
 		// Components
 		//
 		'datamodel' => array(
+			'src/Hook/UpdateCertificatesValidity.php',
 			'model.teemip-certificate-mgmt.php',
 		),
 		'webservice' => array(),
@@ -40,7 +41,16 @@ SetupWebPage::AddModule(
 
 		// Default settings
 		//
-		'settings' => array(),
+		'settings' => array(
+			'certificate_validity' => array(
+				'enabled' => true,              // Daily update of validity status and remaining days
+				'debug' => false,
+				'time' => '00:30',              // Time of the daily update (hh:mm)
+				'status_list' => array('implementation', 'production', 'decommissioning'),  // Lifecycle statuses for which validity is computed
+				'expiring_threshold' => 30,     // Number of days before expiration from which a certificate is "expiring"
+				'expiring_threshold_ca' => 90,  // Same, for root and intermediate CA certificates
+			),
+		),
 	)
 );
 

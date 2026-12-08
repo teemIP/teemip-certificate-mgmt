@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.2" load="strict"
+  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/TeemIp/teemip-core-ip-mgmt/refs/heads/master/teemip-framework/doc/design.xsd">
+  <classes>
+    <class id="ContainerApplication" _delta="must_exist">
+      <presentation>
+        <details>
+          <items>
+            <item id="certificates_list" _delta="define">
+              <rank>200</rank>
+            </item>
+          </items>
+        </details>
+      </presentation>
+    </class>
+    <class id="ContainerCluster" _delta="must_exist">
+      <presentation>
+        <details>
+          <items>
+            <item id="certificates_list" _delta="define">
+              <rank>200</rank>
+            </item>
+          </items>
+        </details>
+      </presentation>
+    </class>
+    <class id="ContainerHost" _delta="must_exist">
+      <presentation>
+        <details>
+          <items>
+            <item id="certificates_list" _delta="define">
+              <rank>200</rank>
+            </item>
+          </items>
+        </details>
+      </presentation>
+    </class>
+  </classes>
+</itop_design>

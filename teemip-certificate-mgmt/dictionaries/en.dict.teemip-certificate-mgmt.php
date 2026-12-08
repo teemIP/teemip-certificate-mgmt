@@ -148,3 +148,12 @@ Dict::Add('EN US', 'English', 'English', array(
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name' => 'Functional CI name',
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name+' => '',
 ));
+
+//
+// Class: FunctionalCI
+//
+
+Dict::Add('EN US', 'English', 'English', array(
+	'Class:FunctionalCI/Attribute:certificates_list' => 'Certificates',
+	'Class:FunctionalCI/Attribute:certificates_list+' => 'All the certificates used by this configuration item',
+));

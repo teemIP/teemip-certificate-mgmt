@@ -148,3 +148,12 @@ Dict::Add('NL NL', 'Dutch', 'Nederlands', array(
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name' => 'Naam functioneel CI',
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name+' => '',
 ));
+
+//
+// Class: FunctionalCI
+//
+
+Dict::Add('NL NL', 'Dutch', 'Nederlands', array(
+	'Class:FunctionalCI/Attribute:certificates_list' => 'Certificaten',
+	'Class:FunctionalCI/Attribute:certificates_list+' => 'Alle certificaten die door dit configuratie-item worden gebruikt',
+));

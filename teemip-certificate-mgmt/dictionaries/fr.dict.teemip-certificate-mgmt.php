@@ -148,3 +148,12 @@ Dict::Add('FR FR', 'French', 'Français', array(
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name' => 'Nom du CI fonctionnel',
 	'Class:lnkCertificateToFunctionalCI/Attribute:functionalci_name+' => '',
 ));
+
+//
+// Class: FunctionalCI
+//
+
+Dict::Add('FR FR', 'French', 'Français', array(
+	'Class:FunctionalCI/Attribute:certificates_list' => 'Certificats',
+	'Class:FunctionalCI/Attribute:certificates_list+' => 'Tous les certificats utilisés par cet élément de configuration',
+));

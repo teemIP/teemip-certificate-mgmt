@@ -6,7 +6,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -14,4 +14,21 @@
       </presentation>
     </class>
   </classes>
+  <user_rights>
+    <profiles>
+      <profile id="5327" _delta="must_exist">
+        <groups>
+          <group id="Certificate" _delta="define">
+            <actions>
+              <action id="action:read">allow</action>
+              <action id="action:bulk read">allow</action>
+              <action id="action:write">allow</action>
+              <action id="action:bulk write">allow</action>
+              <action id="action:delete">allow</action>
+            </actions>
+          </group>
+        </groups>
+      </profile>
+    </profiles>
+  </user_rights>
 </itop_design>

@@ -35,7 +35,7 @@ class UpdateCertificatesValidity implements iScheduledProcess
 	 */
 	protected function GetSettings(): array
 	{
-		// Same defaults as the Certificate class, which is not loaded yet when this file is included
+		// Same defaults as the TipCertificate class, which is not loaded yet when this file is included
 		$aDefaults = [
 			'enabled' => true,
 			'debug' => false,
@@ -97,7 +97,7 @@ class UpdateCertificatesValidity implements iScheduledProcess
 		CMDBObject::SetTrackOrigin('custom-extension');
 
 		$sStatusList = implode(', ', array_map([CMDBSource::class, 'Quote'], $aStatusList));
-		$oSet = new CMDBObjectSet(DBObjectSearch::FromOQL("SELECT Certificate WHERE status IN ($sStatusList)"));
+		$oSet = new CMDBObjectSet(DBObjectSearch::FromOQL("SELECT TipCertificate WHERE status IN ($sStatusList)"));
 
 		$iNow = time();
 		$iChecked = 0;

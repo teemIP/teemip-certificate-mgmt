@@ -11,7 +11,7 @@ use Dict;
 use FunctionalCI;
 use MetaModel;
 
-class _Certificate extends FunctionalCI
+class _TipCertificate extends FunctionalCI
 {
 	const MODULE_CODE = 'teemip-certificate-mgmt';
 	const VALIDITY_FUNCTION_CODE = 'certificate_validity';
@@ -251,7 +251,7 @@ class _Certificate extends FunctionalCI
 			}
 			$sValue = $this->Get($sAttCode) ?? '';
 			if (($sValue !== '') && !preg_match($sPattern, $sValue)) {
-				$this->AddCheckIssue(Dict::Format('Class:Certificate/Error:'.$sAttCode.'_format', $sValue));
+				$this->AddCheckIssue(Dict::Format('Class:TipCertificate/Error:'.$sAttCode.'_format', $sValue));
 			}
 		}
 	}

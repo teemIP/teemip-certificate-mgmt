@@ -6,7 +6,7 @@
 
 SetupWebPage::AddModule(
 	__FILE__, // Path to the current file, all other file names are relative to the directory containing this file
-	'teemip-certificate-mgmt/0.1.0',
+	'teemip-certificate-mgmt/0.1.3',
 	array(
 		// Identification
 		//
@@ -31,7 +31,8 @@ SetupWebPage::AddModule(
 		'webservice' => array(),
 		'data.struct' => array(// add your 'structure' definition XML files here,
 		),
-		'data.sample' => array(// add your sample data XML files here,
+		'data.sample' => array(
+			'data/data.sample.TipCertificate.xml',
 		),
 
 		// Documentation
@@ -84,12 +85,22 @@ if (!class_exists('CertificateManagementInstaller')) {
 		 */
 		public static function AfterDatabaseCreation(Config $oConfiguration, $sPreviousVersion, $sCurrentVersion)
 		{
-			// Load audit domain, category and rules related to the module
 			if (version_compare($sPreviousVersion, $sCurrentVersion, '!=')) {
-				$oDataLoader = new XMLDataLoader();
-
 				CMDBObject::SetTrackInfo("Initialization");
 				$oMyChange = CMDBObject::GetCurrentChange();
+
+				// Load contact roles used on links between contacts and CIs (Owner, Technical contact)
+				// Names are in English only, as the contact types delivered by iTop.
+				// Same roles as the ones loaded by teemip-framework: they are reconciled on their name, so they are not duplicated.
+				$sFileName = dirname(__FILE__).'/data/data.struct.ContactType.xml';
+				SetupLog::Info("Module teemip-certificate-mgmt: loading contact roles from $sFileName");
+				$oDataLoader = new XMLDataLoader();
+				$oDataLoader->StartSession($oMyChange);
+				$oDataLoader->LoadFile($sFileName, false, true);
+				$oDataLoader->EndSession();
+
+				// Load audit domain, category and rules related to the module
+				$oDataLoader = new XMLDataLoader();
 
 				$sLang = null;
 				// Try to get app. language from configuration fil (app. upgrade)

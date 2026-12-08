@@ -6,7 +6,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -17,7 +17,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -28,7 +28,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>

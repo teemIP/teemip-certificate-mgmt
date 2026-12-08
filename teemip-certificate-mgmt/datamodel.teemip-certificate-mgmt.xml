@@ -2,17 +2,17 @@
 <itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.2" load="strict"
   xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/TeemIp/teemip-core-ip-mgmt/refs/heads/master/teemip-framework/doc/design.xsd">
   <classes>
-    <class id="Certificate" _delta="define">
+    <class id="TipCertificate" _delta="define">
       <parent>FunctionalCI</parent>
       <php_parent>
-        <name>TeemIp\TeemIp\Extension\CertificateManagement\Model\_Certificate</name>
-        <file>src/Model/_Certificate.php</file>
+        <name>TeemIp\TeemIp\Extension\CertificateManagement\Model\_TipCertificate</name>
+        <file>src/Model/_TipCertificate.php</file>
       </php_parent>
       <properties>
         <category>bizmodel,searchable,configmgmt</category>
         <abstract>false</abstract>
         <key_type>autoincrement</key_type>
-        <db_table>certificate</db_table>
+        <db_table>tipcertificate</db_table>
         <db_key_field>id</db_key_field>
         <db_final_class_field/>
         <naming>
@@ -224,10 +224,55 @@
           <is_null_allowed>true</is_null_allowed>
           <display_style>list</display_style>
         </field>
-        <field id="key_length" xsi:type="AttributeString">
-          <sql>key_length</sql>
+        <field id="key_size" xsi:type="AttributeInteger">
+          <sql>key_size</sql>
           <default_value/>
           <is_null_allowed>true</is_null_allowed>
+        </field>
+        <field id="curve" xsi:type="AttributeEnum">
+          <sort_type>rank</sort_type>
+          <values>
+            <value id="p256">
+              <code>p256</code>
+              <rank>10</rank>
+            </value>
+            <value id="p384">
+              <code>p384</code>
+              <rank>20</rank>
+            </value>
+            <value id="p521">
+              <code>p521</code>
+              <rank>30</rank>
+            </value>
+            <value id="ed25519">
+              <code>ed25519</code>
+              <rank>40</rank>
+            </value>
+            <value id="ed448">
+              <code>ed448</code>
+              <rank>50</rank>
+            </value>
+            <value id="brainpoolp256r1">
+              <code>brainpoolp256r1</code>
+              <rank>60</rank>
+            </value>
+            <value id="brainpoolp384r1">
+              <code>brainpoolp384r1</code>
+              <rank>70</rank>
+            </value>
+            <value id="brainpoolp512r1">
+              <code>brainpoolp512r1</code>
+              <rank>80</rank>
+            </value>
+            <value id="other">
+              <code>other</code>
+              <rank>90</rank>
+            </value>
+          </values>
+          <sql>curve</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+          <display_style>list</display_style>
         </field>
         <field id="signature_algorithm" xsi:type="AttributeString">
           <sql>signature_algorithm</sql>
@@ -380,8 +425,8 @@
           <tracking_level>none</tracking_level>
         </field>
         <field id="functionalcis_list" xsi:type="AttributeLinkedSetIndirect">
-          <linked_class>lnkCertificateToFunctionalCI</linked_class>
-          <ext_key_to_me>certificate_id</ext_key_to_me>
+          <linked_class>lnkTipCertificateToFunctionalCI</linked_class>
+          <ext_key_to_me>tipcertificate_id</ext_key_to_me>
           <count_min>0</count_min>
           <count_max>0</count_max>
           <ext_key_to_remote>functionalci_id</ext_key_to_remote>
@@ -417,7 +462,7 @@
             <item id="col:col1">
               <rank>10</rank>
               <items>
-                <item id="fieldset:Class:Certificate:baseinfo">
+                <item id="fieldset:Class:TipCertificate:baseinfo">
                   <rank>10</rank>
                   <items>
                     <item id="name">
@@ -443,7 +488,7 @@
                     </item>
                   </items>
                 </item>
-                <item id="fieldset:Class:Certificate:subjectinfo">
+                <item id="fieldset:Class:TipCertificate:subjectinfo">
                   <rank>20</rank>
                   <items>
                     <item id="common_name">
@@ -468,7 +513,7 @@
             <item id="col:col2">
               <rank>20</rank>
               <items>
-                <item id="fieldset:Class:Certificate:issuerinfo">
+                <item id="fieldset:Class:TipCertificate:issuerinfo">
                   <rank>10</rank>
                   <items>
                     <item id="issuer_id">
@@ -482,14 +527,17 @@
                     </item>
                   </items>
                 </item>
-                <item id="fieldset:Class:Certificate:keyinfo">
+                <item id="fieldset:Class:TipCertificate:keyinfo">
                   <rank>20</rank>
                   <items>
                     <item id="public_key_algorithm">
                       <rank>10</rank>
                     </item>
-                    <item id="key_length">
+                    <item id="key_size">
                       <rank>20</rank>
+                    </item>
+                    <item id="curve">
+                      <rank>25</rank>
                     </item>
                     <item id="signature_algorithm">
                       <rank>30</rank>
@@ -507,7 +555,7 @@
             <item id="col:col3">
               <rank>30</rank>
               <items>
-                <item id="fieldset:Class:Certificate:dates">
+                <item id="fieldset:Class:TipCertificate:dates">
                   <rank>10</rank>
                   <items>
                     <item id="move2production">
@@ -656,19 +704,19 @@
         </relation>
       </relations>
     </class>
-    <class id="lnkCertificateToFunctionalCI" _delta="define">
+    <class id="lnkTipCertificateToFunctionalCI" _delta="define">
       <parent>cmdbAbstractObject</parent>
       <properties>
         <is_link>1</is_link>
         <category>bizmodel</category>
         <abstract>false</abstract>
         <key_type>autoincrement</key_type>
-        <db_table>lnkcertificatetofunctionalci</db_table>
+        <db_table>lnktipcertificatetofunctionalci</db_table>
         <db_key_field>id</db_key_field>
         <db_final_class_field/>
         <naming>
           <attributes>
-            <attribute id="certificate_name"/>
+            <attribute id="tipcertificate_name"/>
             <attribute id="functionalci_name"/>
           </attributes>
         </naming>
@@ -677,14 +725,14 @@
         </style>
         <reconciliation>
           <attributes>
-            <attribute id="certificate_id"/>
+            <attribute id="tipcertificate_id"/>
             <attribute id="functionalci_id"/>
           </attributes>
         </reconciliation>
         <uniqueness_rules>
           <rule id="no_duplicate">
             <attributes>
-              <attribute id="certificate_id"/>
+              <attribute id="tipcertificate_id"/>
               <attribute id="functionalci_id"/>
             </attributes>
             <filter><![CDATA[]]></filter>
@@ -694,18 +742,18 @@
         </uniqueness_rules>
       </properties>
       <fields>
-        <field id="certificate_id" xsi:type="AttributeExternalKey">
-          <sql>certificate_id</sql>
-          <target_class>Certificate</target_class>
+        <field id="tipcertificate_id" xsi:type="AttributeExternalKey">
+          <sql>tipcertificate_id</sql>
+          <target_class>TipCertificate</target_class>
           <is_null_allowed>false</is_null_allowed>
           <on_target_delete>DEL_AUTO</on_target_delete>
         </field>
-        <field id="certificate_name" xsi:type="AttributeExternalField">
-          <extkey_attcode>certificate_id</extkey_attcode>
+        <field id="tipcertificate_name" xsi:type="AttributeExternalField">
+          <extkey_attcode>tipcertificate_id</extkey_attcode>
           <target_attcode>name</target_attcode>
         </field>
         <field id="functionalci_id" xsi:type="AttributeExternalKey">
-          <filter><![CDATA[SELECT FunctionalCI WHERE finalclass != 'Certificate']]></filter>
+          <filter><![CDATA[SELECT FunctionalCI WHERE finalclass != 'TipCertificate']]></filter>
           <sql>functionalci_id</sql>
           <target_class>FunctionalCI</target_class>
           <is_null_allowed>false</is_null_allowed>
@@ -720,7 +768,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificate_id">
+            <item id="tipcertificate_id">
               <rank>10</rank>
             </item>
             <item id="functionalci_id">
@@ -730,7 +778,7 @@
         </details>
         <search>
           <items>
-            <item id="certificate_id">
+            <item id="tipcertificate_id">
               <rank>10</rank>
             </item>
             <item id="functionalci_id">
@@ -740,7 +788,7 @@
         </search>
         <list>
           <items>
-            <item id="certificate_id">
+            <item id="tipcertificate_id">
               <rank>10</rank>
             </item>
             <item id="functionalci_id">
@@ -750,14 +798,51 @@
         </list>
       </presentation>
     </class>
+    <class id="lnkContactToFunctionalCI" _delta="must_exist">
+      <fields>
+        <field id="role_id" xsi:type="AttributeExternalKey" _delta="define_if_not_exists">
+          <sql>role_id</sql>
+          <target_class>ContactType</target_class>
+          <is_null_allowed>true</is_null_allowed>
+          <on_target_delete>DEL_MANUAL</on_target_delete>
+        </field>
+        <field id="role_name" xsi:type="AttributeExternalField" _delta="define_if_not_exists">
+          <extkey_attcode>role_id</extkey_attcode>
+          <target_attcode>name</target_attcode>
+        </field>
+      </fields>
+      <presentation>
+        <details>
+          <items>
+            <item id="role_id" _delta="define_if_not_exists">
+              <rank>30</rank>
+            </item>
+          </items>
+        </details>
+        <search>
+          <items>
+            <item id="role_id" _delta="define_if_not_exists">
+              <rank>30</rank>
+            </item>
+          </items>
+        </search>
+        <list>
+          <items>
+            <item id="role_id" _delta="define_if_not_exists">
+              <rank>30</rank>
+            </item>
+          </items>
+        </list>
+      </presentation>
+    </class>
     <class id="FunctionalCI" _delta="must_exist">
       <fields>
-        <field id="certificates_list" xsi:type="AttributeLinkedSetIndirect" _delta="define_if_not_exists">
-          <linked_class>lnkCertificateToFunctionalCI</linked_class>
+        <field id="tipcertificates_list" xsi:type="AttributeLinkedSetIndirect" _delta="define_if_not_exists">
+          <linked_class>lnkTipCertificateToFunctionalCI</linked_class>
           <ext_key_to_me>functionalci_id</ext_key_to_me>
           <count_min>0</count_min>
           <count_max>0</count_max>
-          <ext_key_to_remote>certificate_id</ext_key_to_remote>
+          <ext_key_to_remote>tipcertificate_id</ext_key_to_remote>
           <duplicates/>
         </field>
       </fields>
@@ -766,7 +851,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -777,7 +862,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -788,7 +873,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -799,7 +884,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -810,7 +895,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -821,7 +906,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -832,7 +917,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -843,7 +928,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -854,7 +939,7 @@
       <presentation>
         <details>
           <items>
-            <item id="certificates_list" _delta="define">
+            <item id="tipcertificates_list" _delta="define">
               <rank>200</rank>
             </item>
           </items>
@@ -870,7 +955,7 @@
             <dashlets>
               <dashlet id="teemip-certificate-1" xsi:type="DashletBadge" _delta="define">
                 <rank>10.5</rank>
-                <class>Certificate</class>
+                <class>TipCertificate</class>
               </dashlet>
             </dashlets>
           </cell>
@@ -878,4 +963,32 @@
       </definition>
     </menu>
   </menus>
+  <user_rights>
+    <groups>
+      <group id="Certificate" _delta="define">
+        <classes>
+          <class id="TipCertificate"/>
+          <class id="lnkTipCertificateToFunctionalCI"/>
+          <class id="lnkContactToFunctionalCI"/>
+        </classes>
+      </group>
+    </groups>
+    <profiles>
+      <profile id="5329" _delta="define">
+        <name>Certificate Manager</name>
+        <description>Person in charge of certificates. Must be used in conjunction with with "Configuration Manager" profile or a profile giving read access to the CMDB (e.g. "CMDB Guest").</description>
+        <groups>
+          <group id="Certificate">
+            <actions>
+              <action id="action:read">allow</action>
+              <action id="action:bulk read">allow</action>
+              <action id="action:write">allow</action>
+              <action id="action:bulk write">allow</action>
+              <action id="action:delete">allow</action>
+            </actions>
+          </group>
+        </groups>
+      </profile>
+    </profiles>
+  </user_rights>
 </itop_design>

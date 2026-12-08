@@ -1,4 +1,4 @@
-# teemIP Certificate Management
+# ![](https://wiki.teemip.com/lib/exe/fetch.php?media=extensions:picto_certificatemanagement.png "") teemIP Certificate Management
 
 teemIP extension that documents digital certificates and the configuration items using them.
 

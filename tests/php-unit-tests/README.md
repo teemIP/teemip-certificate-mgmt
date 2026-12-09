@@ -7,7 +7,7 @@ into an instance.
 
 | Directory | Content |
 |---|---|
-| `unitary-tests/` | Logic of the module: normalization of identifiers, name, validity status, scheduling of the daily update. Certificates are created in memory only, nothing is written in the database |
+| `unitary-tests/` | Logic of the module: normalization of identifiers, name, validity status, read-only computed attributes, scheduling of the daily update. Certificates are created in memory only, nothing is written in the database |
 | `integration-tests/` | Behaviour on write: values computed by event listeners, format checks, uniqueness rules, daily update of the validity of certificates stored in the database. Objects are written through `DBInsert()` / `DBUpdate()` in a transaction rolled back at the end of each test |
 
 `ItopDataTestCase` starts the compiled data model of the instance (the code tested is the one **installed** in

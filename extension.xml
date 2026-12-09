@@ -5,8 +5,8 @@
 	<author><![CDATA[Christophe Naud]]></author>
 	<label><![CDATA[TeemIP Certificate Management]]></label>
 	<description><![CDATA[Documents digital certificates (X.509), their usage by configuration items and their expiration]]></description>
-	<version>0.1.0</version>
-	<release_date>2026-12-07</release_date>
+	<version>0.2.0</version>
+	<release_date>2026-12-10	</release_date>
 	<version_description><![CDATA[Initial version: see wiki at https://wiki.teemip.net/doku.php?id=extensions:teemip-certificate-mgmt]]></version_description>
 	<itop_version_min>3.3.0</itop_version_min>
 	<status>beta</status>

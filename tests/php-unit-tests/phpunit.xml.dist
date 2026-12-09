@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PHPUnit configuration of teemip-certificate-mgmt.
+  Tests run against an iTop instance where the extension is installed: set ITOP_ROOT to its root directory
+  (environment variable, PhpStorm run configuration, or a local, non versioned, copy of this file named phpunit.xml).
+-->
+<phpunit
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+        bootstrap="bootstrap.php"
+        backupGlobals="true"
+        colors="true"
+        columns="120"
+        convertErrorsToExceptions="true"
+        convertNoticesToExceptions="true"
+        convertWarningsToExceptions="true"
+        processIsolation="false"
+        stopOnError="false"
+        stopOnFailure="false"
+        stopOnIncomplete="false"
+        stopOnRisky="false"
+        stopOnSkipped="false"
+        verbose="true"
+>
+
+  <php>
+    <ini name="memory_limit" value="512M"/>
+    <ini name="error_reporting" value="E_ALL"/>
+    <ini name="display_errors" value="On"/>
+    <ini name="log_errors" value="On"/>
+    <ini name="html_errors" value="Off"/>
+    <!-- Root of the iTop instance, unless already set in the environment -->
+    <env name="ITOP_ROOT" value=""/>
+  </php>
+
+  <testsuites>
+    <testsuite name="Unitary">
+      <directory suffix="Test.php">unitary-tests</directory>
+    </testsuite>
+    <testsuite name="Integration">
+      <directory suffix="Test.php">integration-tests</directory>
+    </testsuite>
+  </testsuites>
+
+</phpunit>

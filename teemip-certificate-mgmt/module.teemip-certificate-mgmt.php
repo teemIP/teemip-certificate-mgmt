@@ -25,6 +25,7 @@ SetupWebPage::AddModule(
 		// Components
 		//
 		'datamodel' => array(
+			'vendor/autoload.php',
 			'src/Hook/UpdateCertificatesValidity.php',
 			'model.teemip-certificate-mgmt.php',
 		),

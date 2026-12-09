@@ -1,0 +1,3 @@
+# Local PHPUnit configuration (path of the iTop instance)
+tests/php-unit-tests/phpunit.xml
+tests/php-unit-tests/.phpunit.result.cache

@@ -30,7 +30,9 @@ SetupWebPage::AddModule(
 			'model.teemip-certificate-mgmt.php',
 		),
 		'webservice' => array(),
-		'data.struct' => array(// add your 'structure' definition XML files here,
+		'data.struct' => array(
+			// Audit domain, categories and rules. Loaded at first install, localized by iTop from the default language (.fr_fr.xml, ...)
+			'data/data.teemip-certificate-mgmt.en_us.xml',
 		),
 		'data.sample' => array(
 			'data/data.sample.TipCertificate.xml',
@@ -96,34 +98,6 @@ if (!class_exists('CertificateManagementInstaller')) {
 				$sFileName = dirname(__FILE__).'/data/data.struct.ContactType.xml';
 				SetupLog::Info("Module teemip-certificate-mgmt: loading contact roles from $sFileName");
 				$oDataLoader = new XMLDataLoader();
-				$oDataLoader->StartSession($oMyChange);
-				$oDataLoader->LoadFile($sFileName, false, true);
-				$oDataLoader->EndSession();
-
-				// Load audit domain, category and rules related to the module
-				$oDataLoader = new XMLDataLoader();
-
-				$sLang = null;
-				// Try to get app. language from configuration fil (app. upgrade)
-				$sConfigFileName = APPCONF.'production/'.ITOP_CONFIG_FILE;
-				if (file_exists($sConfigFileName)) {
-					$oFileConfig = new Config($sConfigFileName);
-					if (is_object($oFileConfig)) {
-						$sLang = str_replace(' ', '_', strtolower($oFileConfig->GetDefaultLanguage()));
-					}
-				}
-
-				// If still no language, get the default one
-				if (null === $sLang) {
-					$sLang = str_replace(' ', '_', strtolower($oConfiguration->GetDefaultLanguage()));
-				}
-
-				$sFileName = dirname(__FILE__)."/data/".$sLang.".data.teemip-certificate-mgmt.xml";
-				SetupLog::Info("Searching file: $sFileName");
-				if (!file_exists($sFileName)) {
-					$sFileName = dirname(__FILE__)."/data/en_us.data.teemip-certificate-mgmt.xml";
-				}
-				SetupLog::Info("Loading file: $sFileName");
 				$oDataLoader->StartSession($oMyChange);
 				$oDataLoader->LoadFile($sFileName, false, true);
 				$oDataLoader->EndSession();

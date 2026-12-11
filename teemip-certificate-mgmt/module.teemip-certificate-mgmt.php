@@ -95,7 +95,7 @@ if (!class_exists('CertificateManagementInstaller')) {
 				// Load contact roles used on links between contacts and CIs (Owner, Technical contact)
 				// Names are in English only, as the contact types delivered by iTop.
 				// Same roles as the ones loaded by teemip-framework: they are reconciled on their name, so they are not duplicated.
-				$sFileName = dirname(__FILE__).'/data/data.struct.ContactType.xml';
+				$sFileName = utils::GetAbsoluteModulePath('teemip-certificate-mgmt').'data/data.struct.ContactType.xml';
 				SetupLog::Info("Module teemip-certificate-mgmt: loading contact roles from $sFileName");
 				$oDataLoader = new XMLDataLoader();
 				$oDataLoader->StartSession($oMyChange);

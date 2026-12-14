@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-	Sample data for teemip-certificate-mgmt.
-	Relies on iTop sample data (organizations, persons, teams, servers, applications)
-	and on the ContactType 'Owner' and 'Technical contact' loaded by the module installer.
-	Certificate names are recomputed on write ("CN - issuer - valid from"), as are validity_status and days_remaining.
--->
 <Set>
 	<!-- Public certificate authority used as issuer -->
 	<Organization alias="Organization" id="9101">
@@ -119,35 +113,29 @@
 		<functionalci_id>3</functionalci_id><!-- Server Server2 -->
 	</lnkTipCertificateToFunctionalCI>
 
-	<!-- Owners and technical contacts (iTop sample persons and teams) -->
+	<!-- Contacts of the certificates (iTop sample persons and teams) -->
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9021">
 		<contact_id>12</contact_id><!-- Anna Gavalda -->
 		<functionalci_id>9001</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
 	</lnkContactToFunctionalCI>
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9022">
 		<contact_id>43</contact_id><!-- Team System & application support -->
 		<functionalci_id>9001</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
 	</lnkContactToFunctionalCI>
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9023">
 		<contact_id>16</contact_id><!-- Boris Vian -->
 		<functionalci_id>9002</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
 	</lnkContactToFunctionalCI>
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9024">
 		<contact_id>42</contact_id><!-- Team Network support -->
 		<functionalci_id>9002</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
 	</lnkContactToFunctionalCI>
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9025">
 		<contact_id>17</contact_id><!-- Charlie Parker -->
 		<functionalci_id>9003</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Owner'</role_id>
 	</lnkContactToFunctionalCI>
 	<lnkContactToFunctionalCI alias="lnkContactToFunctionalCI" id="9026">
 		<contact_id>43</contact_id><!-- Team System & application support -->
 		<functionalci_id>9003</functionalci_id>
-		<role_id>SELECT ContactType WHERE name = 'Technical contact'</role_id>
 	</lnkContactToFunctionalCI>
 </Set>

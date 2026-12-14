@@ -6,7 +6,7 @@
 
 SetupWebPage::AddModule(
 	__FILE__, // Path to the current file, all other file names are relative to the directory containing this file
-	'teemip-bridge-virtualization-certificate/0.1.0',
+	'teemip-bridge-virtualization-certificate/1.0.0',
 	array(
 		// Identification
 		//
@@ -16,8 +16,8 @@ SetupWebPage::AddModule(
 		// Setup
 		//
 		'dependencies' => array(
-			'teemip-certificate-mgmt/0.1.0',
-			'itop-virtualization-mgmt/3.3.0||teemip-certificate-mgmt/0.1.0',
+			'teemip-certificate-mgmt/1.0.0',
+			'itop-virtualization-mgmt/3.3.0||teemip-certificate-mgmt/1.0.0',
 		),
 		'mandatory' => false,
 		'visible' => false,

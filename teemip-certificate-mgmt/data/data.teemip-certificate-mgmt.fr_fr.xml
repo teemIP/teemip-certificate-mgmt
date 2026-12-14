@@ -18,8 +18,8 @@
 		<warning_error_tolerance>20</warning_error_tolerance>
 	</AuditCategory>
 	<AuditCategory alias="AuditCategory" id="2">
-		<name>Responsabilité et usage</name>
-		<description>Responsabilité et usage des certificats en production</description>
+		<name>Utilisation</name>
+		<description>Utilisation des certificats en production</description>
 		<definition_set><![CDATA[SELECT TipCertificate WHERE status = 'production']]></definition_set>
 		<ok_error_tolerance>0</ok_error_tolerance>
 		<warning_error_tolerance>20</warning_error_tolerance>
@@ -82,14 +82,6 @@
 		<valid_flag>false</valid_flag>
 		<category_id>1</category_id>
 		<process><![CDATA[<p>Remplacez le certificat, ou mettez à jour sa date de remplacement prévue.</p>]]></process>
-	</AuditRule>
-	<AuditRule alias="AuditRule" id="6">
-		<name>Certificats sans propriétaire</name>
-		<description>Certificats en production sans contact ayant le rôle Owner</description>
-		<query><![CDATA[SELECT TipCertificate WHERE id NOT IN (SELECT TipCertificate AS c JOIN lnkContactToFunctionalCI AS l ON l.functionalci_id = c.id JOIN ContactType AS ct ON l.role_id = ct.id WHERE ct.name = 'Owner')]]></query>
-		<valid_flag>false</valid_flag>
-		<category_id>2</category_id>
-		<process><![CDATA[<p>Dans l'onglet Contacts du certificat, ajoutez la personne ou l'équipe responsable du certificat avec le rôle Owner.</p>]]></process>
 	</AuditRule>
 	<AuditRule alias="AuditRule" id="7">
 		<name>Certificats utilisés par aucun CI</name>

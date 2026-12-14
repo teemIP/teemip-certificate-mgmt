@@ -6,7 +6,7 @@
 
 SetupWebPage::AddModule(
 	__FILE__, // Path to the current file, all other file names are relative to the directory containing this file
-	'teemip-certificate-mgmt/0.2.0',
+	'teemip-certificate-mgmt/1.0.0',
 	array(
 		// Identification
 		//
@@ -20,7 +20,7 @@ SetupWebPage::AddModule(
 		),
 		'mandatory' => false,
 		'visible' => true,
-		'installer' => 'CertificateManagementInstaller',
+		'installer' => '',
 
 		// Components
 		//
@@ -57,51 +57,3 @@ SetupWebPage::AddModule(
 		),
 	)
 );
-
-if (!class_exists('CertificateManagementInstaller')) {
-	// Module installation handler
-	//
-	class CertificateManagementInstaller extends ModuleInstallerAPI
-	{
-		public static function BeforeWritingConfig(Config $oConfiguration)
-		{
-			// If you want to override/force some configuration values, do it here
-			return $oConfiguration;
-		}
-
-		/**
-		 * Handler called before creating or upgrading the database schema
-		 * @param $oConfiguration Config The new configuration of the application
-		 * @param $sPreviousVersion string PRevious version number of the module (empty string in case of first install)
-		 * @param $sCurrentVersion string Current version number of the module
-		 */
-		public static function BeforeDatabaseCreation(Config $oConfiguration, $sPreviousVersion, $sCurrentVersion)
-		{
-			// If you want to migrate data from one format to another, do it here
-		}
-
-		/**
-		 * Handler called after the creation/update of the database schema
-		 * @param $oConfiguration Config The new configuration of the application
-		 * @param $sPreviousVersion string PRevious version number of the module (empty string in case of first install)
-		 * @param $sCurrentVersion string Current version number of the module
-		 */
-		public static function AfterDatabaseCreation(Config $oConfiguration, $sPreviousVersion, $sCurrentVersion)
-		{
-			if (version_compare($sPreviousVersion, $sCurrentVersion, '!=')) {
-				CMDBObject::SetTrackInfo("Initialization");
-				$oMyChange = CMDBObject::GetCurrentChange();
-
-				// Load contact roles used on links between contacts and CIs (Owner, Technical contact)
-				// Names are in English only, as the contact types delivered by iTop.
-				// Same roles as the ones loaded by teemip-framework: they are reconciled on their name, so they are not duplicated.
-				$sFileName = utils::GetAbsoluteModulePath('teemip-certificate-mgmt').'data/data.struct.ContactType.xml';
-				SetupLog::Info("Module teemip-certificate-mgmt: loading contact roles from $sFileName");
-				$oDataLoader = new XMLDataLoader();
-				$oDataLoader->StartSession($oMyChange);
-				$oDataLoader->LoadFile($sFileName, false, true);
-				$oDataLoader->EndSession();
-			}
-		}
-	}
-}

@@ -18,8 +18,8 @@
 		<warning_error_tolerance>20</warning_error_tolerance>
 	</AuditCategory>
 	<AuditCategory alias="AuditCategory" id="2">
-		<name>Ownership and usage</name>
-		<description>Ownership and usage of certificates in production</description>
+		<name>Usage</name>
+		<description>Usage of certificates in production</description>
 		<definition_set><![CDATA[SELECT TipCertificate WHERE status = 'production']]></definition_set>
 		<ok_error_tolerance>0</ok_error_tolerance>
 		<warning_error_tolerance>20</warning_error_tolerance>
@@ -82,14 +82,6 @@
 		<valid_flag>false</valid_flag>
 		<category_id>1</category_id>
 		<process><![CDATA[<p>Replace the certificate, or update its planned replacement date.</p>]]></process>
-	</AuditRule>
-	<AuditRule alias="AuditRule" id="6">
-		<name>Certificates without owner</name>
-		<description>Certificates in production with no contact having the Owner role</description>
-		<query><![CDATA[SELECT TipCertificate WHERE id NOT IN (SELECT TipCertificate AS c JOIN lnkContactToFunctionalCI AS l ON l.functionalci_id = c.id JOIN ContactType AS ct ON l.role_id = ct.id WHERE ct.name = 'Owner')]]></query>
-		<valid_flag>false</valid_flag>
-		<category_id>2</category_id>
-		<process><![CDATA[<p>In the Contacts tab of the certificate, add the person or the team in charge of the certificate with the Owner role.</p>]]></process>
 	</AuditRule>
 	<AuditRule alias="AuditRule" id="7">
 		<name>Certificates not used by any CI</name>
